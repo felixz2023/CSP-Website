@@ -1,10 +1,12 @@
 <!doctype html>
 <html>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Felix's Website</title>
-  <link href="style.css" rel="stylesheet" type="text/css">
+<meta charset="utf-8">
+<title>index.html</title>
+<link href="style.css" rel="stylesheet" type="text/css">
+</head>
+	 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Nav Bar</title>
   <style>
     * {
       box-sizing: border-box;
@@ -99,7 +101,6 @@
       display: block;
     }
   </style>
-</head>
 
 <body class="home-layout">
 
@@ -114,9 +115,8 @@
 
   <main>
     <section id="home" class="page active">
-      <h1>Felix's Website</h1>
-      <img src="https://assets.vogue.com/photos/5891547923f9887c0e0e05b1/master/w_2560%2Cc_limit/homemade-hot-dogs.jpg" alt="Homemade hot dogs" style="max-width: 500px; width: 100%; height: auto;">
-    </section>
+		<h1>Felix's Website </h1>
+	<img src="https://assets.vogue.com/photos/5891547923f9887c0e0e05b1/master/w_2560%2Cc_limit/homemade-hot-dogs.jpg" alt="Homemade hot dogs" style="max-width: 500px; width: 100%; height: auto;">    </section>
 
     <section id="project1" class="page">
       <h1>Project 1</h1>
@@ -149,6 +149,6 @@
       });
     }
   </script>
-
+	
 </body>
 </html>
