@@ -1,9 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Felix's Website</title>
+  <link href="style.css" rel="stylesheet" type="text/css">
   <style>
     * {
       box-sizing: border-box;
@@ -39,7 +40,7 @@
       gap: 1.5rem;
     }
 
-    /* --- VERTICAL NAV (Projects Page) --- */
+    /* --- VERTICAL NAV (Other Pages) --- */
     body.sidebar-layout {
       flex-direction: row;
     }
@@ -88,15 +89,6 @@
     main {
       flex: 1;
       padding: 2rem;
-      text-align: center;
-    }
-
-    main img {
-      display: block;
-      max-width: 500px;
-      width: 100%;
-      height: auto;
-      margin: 1rem auto 0;
     }
 
     .page {
@@ -108,40 +100,50 @@
     }
   </style>
 </head>
+
 <body class="home-layout">
 
   <nav>
-    <div class="logo" onclick="showPage('home')">Felix's Website</div>
+    <div class="logo" onclick="showPage('home')">My CSP Portfolio</div>
     <div class="nav-links">
       <a onclick="showPage('home')" class="active" data-page="home">Home</a>
-      <a onclick="showPage('projects')" data-page="projects">Projects</a>
+      <a onclick="showPage('project1')" data-page="project1">Project 1</a>
+      <a onclick="showPage('project2')" data-page="project2">Project 2</a>
     </div>
   </nav>
 
   <main>
     <section id="home" class="page active">
       <h1>Felix's Website</h1>
-      <img src="https://assets.vogue.com/photos/5891547923f9887c0e0e05b1/master/w_2560%2Cc_limit/homemade-hot-dogs.jpg" alt="Homemade hot dogs">
+      <img src="https://assets.vogue.com/photos/5891547923f9887c0e0e05b1/master/w_2560%2Cc_limit/homemade-hot-dogs.jpg" alt="Homemade hot dogs" style="max-width: 500px; width: 100%; height: auto;">
     </section>
 
-    <section id="projects" class="page">
-      <h1>Projects</h1>
-      <p>Now the navigation bar is vertical on the left. Add your projects here.</p>
+    <section id="project1" class="page">
+      <h1>Project 1</h1>
+      <p>Now the navigation bar is vertical on the left.</p>
+    </section>
+
+    <section id="project2" class="page">
+      <h1>Project 2</h1>
+      <p>Replace this content with your second project.</p>
     </section>
   </main>
 
   <script>
     function showPage(pageId) {
+      // Switch between horizontal (home) and vertical (other pages)
       if (pageId === 'home') {
         document.body.className = 'home-layout';
       } else {
         document.body.className = 'sidebar-layout';
       }
 
+      // Show only the selected page section
       document.querySelectorAll('.page').forEach(page => {
         page.classList.toggle('active', page.id === pageId);
       });
 
+      // Highlight the active nav link
       document.querySelectorAll('.nav-links a').forEach(link => {
         link.classList.toggle('active', link.dataset.page === pageId);
       });
