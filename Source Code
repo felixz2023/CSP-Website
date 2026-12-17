@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Felix's Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Felix's Website</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Felix's Website</h1>
+    <img src="https://assets.vogue.com/photos/5891547923f9887c0e0e05b1/master/w_2560%2Cc_limit/homemade-hot-dogs.jpg" alt="Homemade hot dogs">
+  </main>
+
+</body>
+</html>
