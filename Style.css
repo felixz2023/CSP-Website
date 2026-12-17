@@ -1,5 +1,3 @@
-@charset "utf-8";
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,7 +5,7 @@
 }
 
 body {
-  /* Keeps your page content from hiding behind the fixed header */
+  background-color: #a3c4bc; 
   padding-top: 72px;
   font-family: Arial, sans-serif;
 }
@@ -17,7 +15,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: #ffffff;
+  background-color: #413c58; 
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   position: fixed;
   top: 0;
@@ -50,6 +48,19 @@ body {
   color: #0066ff;
 }
 
+main {
+  text-align: center;
+  padding: 2rem;
+}
+
+main img {
+  display: block;
+  max-width: 500px;
+  width: 100%;
+  height: auto;
+  margin: 1rem auto 0; 
+}
+
 @media (max-width: 600px) {
   .site-header {
     padding: 1rem;
@@ -59,28 +70,3 @@ body {
     gap: 1rem;
   }
 }
-body {
-	background-color: #ceeaf7;
-}
-
-img {
-	width: 300px;
-}
-
-
-img:hover {
-	border: solid 5px purple;
-	width: 400 px;
-	border-radius: 50%;
-}
-
-
-h1 {
-	font-size: 75px;
-	text-decoration: #399e5a 5px;
-	color: black;
-	letter-spacing: 3px;
-	word-spacing: 5px;
-	text-shadow: 2px 2px 5px #26532b;
-}
-
