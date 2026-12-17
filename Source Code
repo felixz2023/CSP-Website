@@ -4,22 +4,149 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Felix's Website</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, sans-serif;
+    }
 
-  <header class="site-header">
-    <a href="index.html" class="logo">Felix's Website</a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
-    </nav>
-  </header>
+    body {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* --- HORIZONTAL NAV (Home Page) --- */
+    body.home-layout {
+      flex-direction: column;
+    }
+
+    body.home-layout nav {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 1rem 2rem;
+      background: #1e293b;
+      color: white;
+    }
+
+    body.home-layout .nav-links {
+      display: flex;
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+
+    /* --- VERTICAL NAV (Projects Page) --- */
+    body.sidebar-layout {
+      flex-direction: row;
+    }
+
+    body.sidebar-layout nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 220px;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      background: #1e293b;
+      color: white;
+      gap: 2rem;
+    }
+
+    body.sidebar-layout .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    /* Shared link styles */
+    .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: white;
+      background: #334155;
+    }
+
+    /* Main content area */
+    main {
+      flex: 1;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    main img {
+      display: block;
+      max-width: 500px;
+      width: 100%;
+      height: auto;
+      margin: 1rem auto 0;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="home-layout">
+
+  <nav>
+    <div class="logo" onclick="showPage('home')">Felix's Website</div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" class="active" data-page="home">Home</a>
+      <a onclick="showPage('projects')" data-page="projects">Projects</a>
+    </div>
+  </nav>
 
   <main>
-    <h1>Felix's Website</h1>
-    <img src="https://assets.vogue.com/photos/5891547923f9887c0e0e05b1/master/w_2560%2Cc_limit/homemade-hot-dogs.jpg" alt="Homemade hot dogs">
+    <section id="home" class="page active">
+      <h1>Felix's Website</h1>
+      <img src="https://assets.vogue.com/photos/5891547923f9887c0e0e05b1/master/w_2560%2Cc_limit/homemade-hot-dogs.jpg" alt="Homemade hot dogs">
+    </section>
+
+    <section id="projects" class="page">
+      <h1>Projects</h1>
+      <p>Now the navigation bar is vertical on the left. Add your projects here.</p>
+    </section>
   </main>
+
+  <script>
+    function showPage(pageId) {
+      if (pageId === 'home') {
+        document.body.className = 'home-layout';
+      } else {
+        document.body.className = 'sidebar-layout';
+      }
+
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.toggle('active', page.id === pageId);
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+    }
+  </script>
 
 </body>
 </html>
